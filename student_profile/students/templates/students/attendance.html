@@ -1,0 +1,90 @@
+
+{% extends 'students/base.html' %}
+
+{% block content %}
+
+<div class="container" style="padding: 30px;">
+
+    <h2>Attendance Management</h2>
+    {% if saved %}
+    <p style="color: green; font-weight: bold;">
+        Attendance saved successfully!
+    </p>
+{% endif %}
+
+    <form method="GET" style="margin: 20px 0;">
+        <label><b>Select Date:</b></label>
+        <input type="date" name="date"
+               value="{{ selected_date|date:'Y-m-d' }}">
+        <button type="submit">View Attendance</button>
+    </form>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" name="date"
+               value="{{ selected_date|date:'Y-m-d' }}">
+
+        
+            <table style="width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 20px;">
+
+                <thead>
+                    <tr style="background: #e8e8e8;">
+                        <th style="width: 10%; padding: 15px; text-align: center;">Roll No</th>
+                        <th style="width: 22%; padding: 15px; text-align: left;">Student Name</th>
+                        <th style="width: 22%; padding: 15px; text-align: left;">Course</th>
+                        <th style="width: 23%; padding: 15px; text-align: center;">Attendance</th>
+                        <th style="width: 23%; padding: 15px; text-align: center;">Attendance %</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr style="border-bottom: 1px solid #ddd;">
+
+                        <td style="padding: 15px; text-align: center;">
+                            {{ student.id }}
+                        </td>
+
+                        <td style="padding: 15px; text-align: left;">
+                            {{ student.name }}
+                        </td>
+
+                        <td style="padding: 15px; text-align: left;">
+                            {{ student.course }}
+                        </td>
+
+                        <td style="padding: 15px; text-align: center;">
+                            <select name="status_{{ student.id }}">
+                                <option value="">Select Status</option>
+                                <option value="Present">Present</option>
+                                <option value="Absent">Absent</option>
+                            </select>
+                        </td>
+
+                        <td style="padding: 15px; text-align: center;">
+                            {{ student.attendance_percentage }}%
+                        </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 20px;">
+                            No students available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+         </table>
+
+
+        <button type="submit" style="margin-top: 20px; padding: 10px 20px;">
+            Save Attendance
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

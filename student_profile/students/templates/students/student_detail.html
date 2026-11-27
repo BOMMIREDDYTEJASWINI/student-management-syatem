@@ -1,0 +1,118 @@
+
+{% extends 'students/base.html' %}
+
+{% block content %}
+
+<style>
+.profile-container {
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.detail-img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 5px solid blue;
+    margin: 15px auto;
+}
+
+.profile-details {
+    background: #f5f7fa;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.profile-details p {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.edit-btn, .delete-btn, .back-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #2563eb;
+}
+
+.delete-btn {
+    background: red;
+}
+
+.back-btn {
+    background: #2563eb;
+    margin-top: 20px;
+}
+</style>
+
+<div class="profile-container">
+
+    <h2>Student Profile</h2>
+
+    {% if student.profile_image %}
+        <img src="{{ student.profile_image.url }}" class="detail-img">
+    {% endif %}
+
+    <div class="profile-details">
+        <p><strong>Roll Number:</strong> {{ student.id }}</p>
+        <p><strong>Name:</strong> {{ student.name }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Mobile:</strong> {{ student.mobile }}</p>
+        <p><strong>Course:</strong> {{ student.course }}</p>
+        <p>
+    <strong>Status:</strong>
+    {% if student.status %}
+        <span style="color: green; font-weight: bold;">Active</span>
+    {% else %}
+        <span style="color: red; font-weight: bold;">Inactive</span>
+    {% endif %}
+</p>
+<form method="POST" action="{% url 'toggle_student_status' student.pk %}">
+    {% csrf_token %}
+
+    {% if student.status %}
+        <button type="submit">Deactivate Student</button>
+    {% else %}
+        <button type="submit">Activate Student</button>
+    {% endif %}
+</form>
+    </div>
+    <a href="{% url 'student_id_card' student.pk %}"
+   style="background: #2563eb; color: white; padding: 10px 18px; text-decoration: none; border-radius: 6px;">
+    Generate ID Card
+</a>
+    <a href="{% url 'edit_student' student.pk %}" class="edit-btn">
+        Edit Student
+    </a>
+
+    <form method="POST" action="{% url 'delete_student' student.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="delete-btn"
+            onclick="return confirm('Are you sure you want to delete?')">
+            Delete Student
+        </button>
+    </form>
+
+    <a href="{% url 'student_list' %}" class="back-btn">
+        Back to Students
+    </a>
+
+</div>
+
+{% endblock %}

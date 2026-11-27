@@ -1,0 +1,139 @@
+
+{% extends 'students/base.html' %}
+
+{% block content %}
+
+<style>
+    .id-card-page {
+        padding: 30px;
+        text-align: center;
+    }
+
+    .id-card {
+        width: 350px;
+        margin: 30px auto;
+        background: white;
+        border: 2px solid #2563eb;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    }
+
+    .id-header {
+        background: #2563eb;
+        color: white;
+        padding: 20px;
+    }
+
+    .id-header h2 {
+        margin: 0;
+        font-size: 22px;
+    }
+
+    .id-header p {
+        margin: 5px 0 0;
+    }
+
+    .id-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #2563eb;
+        margin: 20px auto;
+    }
+
+    .id-details {
+        padding: 10px 25px 25px;
+        text-align: left;
+    }
+
+    .id-details p {
+        margin: 14px 0;
+        color: #334155;
+    }
+
+    .id-actions button,
+    .id-actions a {
+        background: #2563eb;
+        color: white;
+        padding: 11px 20px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+        margin: 5px;
+    }
+
+    @media print {
+        body * {
+            visibility: hidden;
+        }
+
+        .id-card, .id-card * {
+            visibility: visible;
+        }
+
+        .id-card {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .id-actions {
+            display: none;
+        }
+    }
+</style>
+
+<div class="id-card-page">
+
+    <h2>Student Identity Card</h2>
+
+    <div class="id-card">
+
+        <div class="id-header">
+            <h2>CUTM</h2>
+            <p>STUDENT IDENTITY CARD</p>
+        </div>
+
+        {% if student.profile_image %}
+            <img src="{{ student.profile_image.url }}"
+                 class="id-photo"
+                 alt="{{ student.name }}">
+        {% else %}
+            <div class="id-photo"></div>
+        {% endif %}
+
+        <div class="id-details">
+
+            <p><strong>Roll Number:</strong> {{ student.id }}</p>
+
+            <p><strong>Name:</strong> {{ student.name }}</p>
+
+            <p><strong>Email:</strong> {{ student.email }}</p>
+
+            <p><strong>Mobile:</strong> {{ student.mobile }}</p>
+
+            <p><strong>Course:</strong> {{ student.course }}</p>
+
+            <p>
+                <strong>Status:</strong>
+                {% if student.status %}Active{% else %}Inactive{% endif %}
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="id-actions">
+        <button onclick="window.print()">Print ID Card</button>
+
+        <a href="{% url 'student_detail' student.pk %}">
+            Back
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

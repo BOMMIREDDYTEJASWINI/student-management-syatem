@@ -1,0 +1,311 @@
+
+{% extends 'students/base.html' %}
+
+{% block content %}
+
+<style>
+    .student-list-page {
+        padding: 25px;
+        width: 100%;
+    }
+
+    .student-list-page .heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .student-list-page .heading h2 {
+        font-size: 28px;
+        color: #263238;
+    }
+
+    .student-list-page .add-btn {
+        background: #2563eb;
+        color: white;
+        padding: 12px 20px;
+        text-decoration: none;
+        border-radius: 7px;
+        font-weight: bold;
+    }
+
+    .student-list-page .add-btn:hover {
+        background: #1d4ed8;
+    }
+
+    .student-list-page .student-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .student-list-page .student-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .student-list-page .student-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .student-list-page .student-img {
+        width: 130px !important;
+        height: 130px !important;
+        min-width: 130px;
+        max-width: 130px;
+        border-radius: 50% !important;
+        object-fit: cover !important;
+        object-position: center;
+        display: block;
+        margin: 0 auto 18px;
+        border: 4px solid #2563eb;
+    }
+
+    .student-list-page .no-image {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+        color: #475569;
+        border: 4px solid #cbd5e1;
+    }
+
+    .student-list-page .student-card h3 {
+        font-size: 21px;
+        color: #1e293b;
+        margin-bottom: 18px;
+    }
+
+    .student-list-page .student-card p {
+        text-align: left;
+        font-size: 14px;
+        color: #475569;
+        margin: 12px 0;
+        overflow-wrap: anywhere;
+        line-height: 1.5;
+    }
+
+    .student-list-page .student-card strong,
+    .student-list-page .student-card b {
+        color: #1e293b;
+    }
+
+    .student-list-page .view-btn {
+        display: inline-block;
+        margin-top: 15px;
+        background: #0f766e;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+
+    .student-list-page .view-btn:hover {
+        background: #115e59;
+    }
+
+    @media (max-width: 1000px) {
+        .student-list-page .student-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .student-list-page .search-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+        align-items: center;
+    }
+
+    .student-list-page .search-form input {
+        width: 350px;
+        max-width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        outline: none;
+    }
+
+.student-list-page .search-form select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+}
+
+    .student-list-page .search-form button {
+        background: #0f766e;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+
+    .student-list-page .search-form a {
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+        .student-list-page {
+            padding: 12px;
+        }
+
+        .student-list-page .student-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .student-list-page .heading {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+    }
+
+.student-list-page .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.student-list-page .pagination a {
+    background: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.student-list-page .pagination span {
+    font-weight: bold;
+    color: #263238;
+}
+
+</style>
+
+<div class="student-list-page">
+
+    <div class="heading">
+        <h2>All Students</h2>
+
+        <a href="{% url 'add_student' %}" class="add-btn">
+            + Add Student
+        </a>
+    </div>
+<div style="margin-bottom: 25px;">
+    <a href="{% url 'export_students' %}" class="add-btn">
+        Export CSV
+    </a>
+</div>
+<form method="GET" class="search-form">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by name, email or course..."
+        value="{{ search }}"
+    >
+
+    <select name="course">
+        <option value="">All Courses</option>
+
+        {% for course in courses %}
+            <option value="{{ course }}"
+                {% if selected_course == course %}selected{% endif %}>
+                {{ course }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'student_list' %}">Clear</a>
+
+</form>
+
+    <div class="student-grid">
+
+        {% for student in students %}
+
+        <div class="student-card">
+
+            {% if student.profile_image %}
+                <img src="{{ student.profile_image.url }}"
+                     class="student-img"
+                     alt="{{ student.name }}">
+            {% else %}
+                <div class="no-image">No Image</div>
+            {% endif %}
+
+            <h3>{{ student.name }}</h3>
+
+            <p><strong>Roll Number:</strong> {{ student.id }}</p>
+
+            <p><b>Email:</b> {{ student.email }}</p>
+
+            <p><b>Mobile:</b> {{ student.mobile }}</p>
+
+            <p><b>Course:</b> {{ student.course }}</p>
+            <p>
+    <b>Status:</b>
+    {% if student.status %}
+        <span style="color: green; font-weight: bold;">Active</span>
+    {% else %}
+        <span style="color: red; font-weight: bold;">Inactive</span>
+    {% endif %}
+</p>
+
+            <a href="{% url 'student_detail' student.pk %}"
+               class="view-btn">
+                View Details
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No students registered yet.</p>
+
+        {% endfor %}
+
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+            <a href="?page=1&search={{ search }}&course={{ selected_course }}">First</a>
+            <a href="?page={{ page_obj.previous_page_number }}&search={{ search }}&course={{ selected_course }}">Previous</a>
+        {% endif %}
+
+        <span>
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&search={{ search }}&course={{ selected_course }}">Next</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}&search={{ search }}&course={{ selected_course }}">Last</a>
+        {% endif %}
+
+    </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

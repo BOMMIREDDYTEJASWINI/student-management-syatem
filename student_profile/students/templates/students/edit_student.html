@@ -1,0 +1,104 @@
+
+{% extends 'students/base.html' %}
+
+{% block content %}
+
+<style>
+.edit-container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.edit-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.edit-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.edit-container input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.edit-container img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 10px auto;
+}
+
+.update-btn, .cancel-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.update-btn {
+    background: #2563eb;
+}
+
+.cancel-btn {
+    background: #666;
+}
+</style>
+
+<div class="edit-container">
+
+    <h2>Edit Student</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ student.name }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ student.email }}" required>
+
+        <label>Mobile</label>
+        <input type="text" name="mobile" value="{{ student.mobile }}" required>
+
+        <label>Course</label>
+        <input type="text" name="course" value="{{ student.course }}" required>
+
+        {% if student.profile_image %}
+            <label>Current Profile Photo</label>
+            <img src="{{ student.profile_image.url }}">
+        {% endif %}
+
+        <label>Change Profile Photo</label>
+        <input type="file" name="profile_image" accept="image/*">
+
+        <button type="submit" class="update-btn">
+            Update Student
+        </button>
+
+        <a href="{% url 'student_detail' student.pk %}" class="cancel-btn">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

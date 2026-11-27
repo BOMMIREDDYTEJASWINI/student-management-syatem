@@ -1,0 +1,280 @@
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #263238;
+}
+
+/* TOP NAVBAR */
+
+.navbar {
+    height: 58px;
+    width: 100%;
+    background: #343a40;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+}
+
+.logo {
+    width: 260px;
+    padding-left: 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.menu {
+    padding-left: 25px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 58px;
+    left: 0;
+    width: 260px;
+    height: calc(100vh - 58px);
+    background: linear-gradient(180deg, #0875dc, #063b80);
+    overflow-y: auto;
+    padding-top: 15px;
+}
+
+.user-image {
+    color: white;
+    padding: 20px;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.sidebar ul li {
+    margin: 3px 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 11px 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.sidebar ul li.active {
+    background: #17a2b8;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 260px;
+    margin-top: 58px;
+    padding: 25px 20px;
+    min-height: calc(100vh - 58px);
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-heading h2 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #343a40;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #777;
+}
+
+.breadcrumb a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* ALL STUDENTS PAGE */
+
+.students-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.students-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.students-header h2 {
+    font-size: 28px;
+    color: #263238;
+}
+
+.add-student-btn {
+    background: #2563eb;
+    color: white;
+    padding: 11px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.add-student-btn:hover {
+    background: #1d4ed8;
+}
+
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.student-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    border: 1px solid #eeeeee;
+    transition: 0.3s ease;
+}
+
+.student-card:hover {
+    transform: translateY(-5px);
+}
+
+.student-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #2563eb;
+    margin: 0 auto 15px;
+    display: block;
+}
+
+.student-card h3 {
+    color: #1e293b;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.student-info {
+    text-align: left;
+    line-height: 1.9;
+    color: #475569;
+    font-size: 14px;
+}
+
+.student-info strong {
+    color: #1e293b;
+}
+
+.view-details-btn {
+    display: inline-block;
+    margin-top: 15px;
+    background: #0f766e;
+    color: white;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .logo {
+        width: 200px;
+    }
+
+    .main-content {
+        margin-left: 200px;
+        padding: 15px;
+    }
+
+    .page-heading {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .students-container {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 160px;
+    }
+
+    .sidebar ul li a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .logo {
+        width: 160px;
+        font-size: 14px;
+    }
+
+    .main-content {
+        margin-left: 160px;
+        padding: 15px 10px;
+    }
+
+    .students-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .students-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.hide-sidebar{
+    transform: translateX(-260px);
+    transition: 0.3s ease;
+}
+
+.full-content{
+    margin-left: 0 !important;
+    transition: 0.3s ease;
+}

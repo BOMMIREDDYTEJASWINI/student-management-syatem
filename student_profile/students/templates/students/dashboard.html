@@ -1,0 +1,272 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <div class="logo">SMS</div>
+
+            <div class="brand-text">
+                <h2>Student Management System</h2>
+                <p>Manage your students efficiently</p>
+            </div>
+        </div>
+
+        <div class="registered-count">
+            {{ total_students }} Students Registered
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- NAVIGATION -->
+        <nav class="navigation">
+            <a href="{% url 'dashboard' %}" class="nav-link active">
+                Dashboard
+            </a>
+
+            <a href="{% url 'student_list' %}" class="nav-link">
+                Students
+            </a>
+
+            <a href="{% url 'add_student' %}" class="nav-link">
+                Add Student
+            </a>
+        </nav>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+
+            <div class="welcome-icon">🎓</div>
+
+            <div class="welcome-content">
+                <h1>Student Management System</h1>
+                <p>Welcome back! Here's your dashboard overview.</p>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS CARDS -->
+        <section class="stats-grid">
+
+            <!-- Total Students -->
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Total Students</span>
+                    <span class="stat-icon icon-blue">♙</span>
+                </div>
+
+                <h2>{{ total_students }}</h2>
+                <p>Registered students</p>
+            </div>
+
+
+            <!-- Active Students -->
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Active Students</span>
+                    <span class="stat-icon icon-green">↗</span>
+                </div>
+
+                <h2>{{ active_students }}</h2>
+                <p>Active student records</p>
+            </div>
+
+
+            <!-- Inactive Students -->
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Inactive Students</span>
+                    <span class="stat-icon icon-red">♙</span>
+                </div>
+
+                <h2>{{ inactive_students }}</h2>
+                <p>Need attention</p>
+            </div>
+
+
+            <!-- Total Courses -->
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Total Courses</span>
+                    <span class="stat-icon icon-purple">▣</span>
+                </div>
+
+                <h2>{{ total_courses }}</h2>
+                <p>Available courses</p>
+            </div>
+
+        </section>
+
+
+        <!-- COURSE-WISE STUDENT STATISTICS -->
+        <section class="quick-actions">
+
+            <h3>Course-wise Student Statistics</h3>
+
+            <p class="section-description">
+                Number of students enrolled in each course
+            </p>
+
+            <div class="actions-grid">
+
+                {% for item in course_stats %}
+
+                <div class="action-card">
+
+                    <span class="action-icon purple-text">▣</span>
+
+                    <h4>{{ item.course }}</h4>
+
+                    <p>{{ item.student_count }} Students</p>
+
+                </div>
+
+                {% empty %}
+
+                <p>No course records available.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="quick-actions">
+
+            <h3>Quick Actions</h3>
+
+            <p class="section-description">
+                Common tasks you might want to perform
+            </p>
+
+
+            <div class="actions-grid">
+
+                <!-- View Students -->
+                <a href="{% url 'student_list' %}" class="action-card">
+
+                    <span class="action-icon blue-text">♙</span>
+
+                    <h4>View All Students</h4>
+
+                    <p>Browse and manage student records</p>
+
+                </a>
+
+
+                <!-- Add Student -->
+                <a href="{% url 'add_student' %}" class="action-card">
+
+                    <span class="action-icon green-text">🎓</span>
+
+                    <h4>Add New Student</h4>
+
+                    <p>Register a new student</p>
+
+                </a>
+
+
+                <!-- Manage Courses -->
+                <a href="{% url 'student_list' %}" class="action-card">
+
+                    <span class="action-icon purple-text">▣</span>
+
+                    <h4>Manage Courses</h4>
+
+                    <p>View and edit course information</p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- RECENT REGISTERED STUDENTS -->
+        <section class="quick-actions">
+
+            <h3>Recent Registered Students</h3>
+
+            <p class="section-description">
+                Latest 5 registered students
+            </p>
+
+            <div style="overflow-x: auto;">
+                <table style="width:100%; border-collapse:collapse; background:white; margin-top:20px;">
+
+                    <thead>
+                        <tr style="background:#2563eb; color:white;">
+                            <th style="padding:12px;">Roll Number</th>
+                            <th style="padding:12px;">Name</th>
+                            <th style="padding:12px;">Email</th>
+                            <th style="padding:12px;">Course</th>
+                            <th style="padding:12px;">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for student in recent_students %}
+                        <tr style="text-align:center; border-bottom:1px solid #ddd;">
+                            <td style="padding:12px;">{{ student.id }}</td>
+                            <td style="padding:12px;">{{ student.name }}</td>
+                            <td style="padding:12px;">{{ student.email }}</td>
+                            <td style="padding:12px;">{{ student.course }}</td>
+                            <td style="padding:12px;">
+                                <a href="{% url 'student_detail' student.pk %}">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" style="padding:15px; text-align:center;">
+                                No students registered yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © {% now "Y" %} Student Management System.
+            Built with Django & CSS.
+        </p>
+
+        <p>
+            Total: {{ total_students }} |
+            Active: {{ active_students }} |
+            Courses: {{ total_courses }}
+        </p>
+
+    </footer>
+
+</body>
+</html>

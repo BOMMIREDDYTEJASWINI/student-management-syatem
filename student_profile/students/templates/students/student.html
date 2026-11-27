@@ -1,0 +1,208 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Students</title>
+</head>
+
+<body>
+
+<div class="students-container">
+
+    <div class="students-header">
+        <h2>All Students</h2>
+
+        <a href="{% url 'add_student' %}" class="add-student-btn">
+            + Add Student
+        </a>
+    </div>
+
+    <div class="students-grid">
+
+        {% for student in students %}
+
+        <div class="student-card">
+
+            {% if student.image %}
+                <img src="{{ student.image.url }}"
+                     class="student-image"
+                     alt="{{ student.name }}">
+            {% endif %}
+
+            <h3>{{ student.name }}</h3>
+
+            <div class="student-info">
+
+                <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+
+                <p><strong>Email:</strong> {{ student.email }}</p>
+
+                <p><strong>Mobile:</strong> {{ student.mobile }}</p>
+
+                <p><strong>Course:</strong> {{ student.course }}</p>
+
+            </div>
+
+            <a href="{% url 'student_detail' student.roll_number %}"
+               class="view-details-btn">
+                View Details
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No students found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
+ <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 35px;
+        }
+
+        .students-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .students-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .students-header h2 {
+            font-size: 30px;
+            color: #1e293b;
+        }
+
+        .add-student-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-student-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .student-card {
+            background: white;
+            padding: 28px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            border: 1px solid #e2e8f0;
+            transition: 0.3s ease;
+        }
+
+        .student-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .student-image {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            border: 5px solid #dbeafe;
+            outline: 2px solid #2563eb;
+            display: block;
+            margin: 0 auto 20px;
+        }
+
+        .student-card h3 {
+            font-size: 22px;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        .student-info {
+            text-align: left;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 9px;
+        }
+
+        .student-info p {
+            font-size: 14px;
+            color: #475569;
+            margin: 12px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .student-info strong {
+            color: #1e293b;
+        }
+
+        .view-details-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 22px;
+            background: #0f766e;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .view-details-btn:hover {
+            background: #115e59;
+        }
+
+        @media (max-width: 900px) {
+            .students-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .students-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .students-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>

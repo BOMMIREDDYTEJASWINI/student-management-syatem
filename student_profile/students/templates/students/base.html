@@ -1,0 +1,64 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUTM Admin Panel</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/add_student.css' %}">
+</head>
+<body>
+
+    <!-- Top Navbar -->
+    <header class="navbar">
+        <div class="logo">🎓 CUTM Admin Panel</div>
+        <div class="menu">☰</div>
+    </header>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+
+        <div class="user-image">
+            👤 Admin
+        </div>
+
+        <ul>
+            <li>
+                <a href="{% url 'dashboard' %}">⌂ Home</a>
+            </li>
+            <li><a href="#">▣ Update Profile</a></li>
+            <li><a href="#">▣ Course</a></li>
+            <li><a href="#">▤ Subject</a></li>
+            <li><a href="#">◷ Session</a></li>
+            <li><a href="#">▣ Add Staff</a></li>
+            <li><a href="#">▦ Manage Staff</a></li>
+
+            <li class="active">
+                <a href="{% url 'add_student' %}">♟ Add Student</a>
+            </li>
+
+            <li>
+                <a href="{% url 'student_list' %}">▦ Manage Student</a>
+            </li>
+
+            <li><a href="#">⚑ Notify Staff</a></li>
+            <li><a href="#">⚑ Notify Student</a></li>
+            <li><a href="{% url 'mark_attendance' %}">▦ View Attendance</a></li>
+            <li><a href="#">▣ Student Feedback</a></li>
+            <li><a href="#">▣ Staff Feedback</a></li>
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</body>
+</html>
