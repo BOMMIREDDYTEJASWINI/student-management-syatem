@@ -30,7 +30,8 @@ SECRET_KEY = 'django-insecure-*y4215r#ug4tl!m=e^&7bn)ay*a91v7m@l(8+@zkl%a6dzw@!c
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['student-management-syatem-s0ak.onrender.com']
+CSRF_TRUSTED_ORIGINS = ['https://student-management-syatem-s0ak.onrender.com']
 
 
 # Application definition
